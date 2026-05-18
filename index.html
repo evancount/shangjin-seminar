@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-theme="corporate-clean">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>從亂投資到有系統：投資工具 × 目標管理實戰課</title>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@200;300;400;500;600;700;900&family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
+
+<style>
+/* ========== base.css (inlined) ========== */
+:root {
+  --bg:#ffffff;--bg-soft:#f7f7f8;--surface:#ffffff;--surface-2:#f2f2f4;
+  --border:rgba(0,0,0,.08);--border-strong:rgba(0,0,0,.16);
+  --text-1:#111216;--text-2:#55596a;--text-3:#8a8f9e;
+  --accent:#3b6cff;--accent-2:#7a5cff;--accent-3:#ff5c8a;
+  --good:#1aaf6c;--warn:#f5a524;--bad:#e0445a;
+  --grad:linear-gradient(135deg,#3b6cff,#7a5cff 55%,#ff5c8a);
+  --grad-soft:linear-gradient(135deg,#eef2ff,#f5ecff 55%,#ffeef5);
+  --radius:18px;--radius-sm:12px;--radius-lg:26px;
+  --shadow:0 10px 30px rgba(18,24,40,.08),0 2px 6px rgba(18,24,40,.04);
+  --shadow-lg:0 24px 60px rgba(18,24,40,.14),0 6px 16px rgba(18,24,40,.06);
+  --font-sans:'Inter','Noto Sans SC',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;
+  --font-serif:'Playfair Display','Noto Serif SC',Georgia,serif;
+  --font-mono:'JetBrains Mono','IBM Plex Mono',SFMono-Regular,Menlo,monospace;
+  --font-display:var(--font-sans);
+  --letter-tight:-.03em;--letter-normal:-.01em;
+  --ease:cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text-1);
+  font-family:var(--font-sans);font-weight:400;line-height:1.6;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  letter-spacing:var(--letter-normal)}
+img,svg,video{max-width:100%;display:block}
+a{color:var(--accent);text-decoration:none}
+code,kbd,pre,samp{font-family:var(--font-mono)}
+
+.deck{position:relative;width:100vw;height:100vh;overflow:hidden;background:var(--bg)}
+.slide{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:72px 96px;
+  box-sizing:border-box;
+  opacity:0;pointer-events:none;
+  transition:opacity .5s var(--ease),transform .5s var(--ease);
+  transform:translateX(30px);
+  overflow:hidden;
+}
+.slide.is-active{opacity:1;pointer-events:auto;transform:translateX(0);z-index:2}
+.slide.is-prev{transform:translateX(-30px)}
+
+.eyebrow{font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--text-3)}
+.kicker{font-size:14px;font-weight:600;color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
+h1.title,.h1{font-family:var(--font-display);font-size:72px;line-height:1.05;font-weight:800;letter-spacing:var(--letter-tight);margin:0 0 18px;color:var(--text-1)}
+h2.title,.h2{font-family:var(--font-display);font-size:54px;line-height:1.1;font-weight:700;letter-spacing:var(--letter-tight);margin:0 0 14px}
+h3,.h3{font-size:32px;line-height:1.2;font-weight:600;letter-spacing:var(--letter-normal);margin:0 0 10px}
+h4,.h4{font-size:22px;line-height:1.3;font-weight:600;margin:0 0 8px}
+.lede{font-size:22px;line-height:1.55;color:var(--text-2);font-weight:300;max-width:62ch}
+.dim{color:var(--text-2)}.dim2{color:var(--text-3)}
+.mono{font-family:var(--font-mono)}.serif{font-family:var(--font-serif)}
+.gradient-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+
+.stack>*+*{margin-top:14px}
+.row{display:flex;gap:24px;align-items:center}.row.wrap{flex-wrap:wrap}
+.grid{display:grid;gap:24px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.center{display:flex;align-items:center;justify-content:center;text-align:center}
+.fill{flex:1}
+.mt-s{margin-top:8px}.mt-m{margin-top:18px}.mt-l{margin-top:32px}
+.mb-s{margin-bottom:8px}.mb-m{margin-bottom:18px}.mb-l{margin-bottom:32px}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:26px 28px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.card-accent{background:var(--surface);border-top:3px solid var(--accent)}
+.pill{display:inline-block;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:500;
+  background:var(--surface-2);color:var(--text-2);border:1px solid var(--border)}
+
+.divider-accent{height:3px;width:72px;background:var(--accent);border-radius:2px}
+.deck-header{position:absolute;top:24px;left:40px;right:40px;display:flex;align-items:center;justify-content:space-between;
+  font-size:12px;color:var(--text-3);letter-spacing:.12em;text-transform:uppercase;z-index:10;pointer-events:none}
+.deck-footer{position:absolute;bottom:24px;left:40px;right:40px;display:flex;align-items:center;justify-content:space-between;
+  font-size:12px;color:var(--text-3);z-index:10;pointer-events:none}
+.slide-number::before{content:attr(data-current)}
+.slide-number::after{content:" / " attr(data-total)}
+.progress-bar{position:fixed;left:0;right:0;bottom:0;height:3px;background:transparent;z-index:20}
+.progress-bar>span{display:block;height:100%;width:0;background:var(--accent);transition:width .3s var(--ease)}
+
+.notes{display:none!important}
+.notes-overlay{position:fixed;inset:auto 0 0 0;max-height:42vh;background:rgba(20,22,30,.95);color:#e8ebf4;
+  padding:20px 32px;font-size:16px;line-height:1.6;border-top:1px solid rgba(255,255,255,.1);transform:translateY(100%);
+  transition:transform .3s var(--ease);z-index:40;overflow:auto;font-family:var(--font-sans)}
+.notes-overlay.open{transform:translateY(0)}
+.overview{position:fixed;inset:0;background:rgba(10,12,18,.92);backdrop-filter:blur(12px);z-index:50;
+  display:none;padding:40px;overflow:auto}
+.overview.open{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-content:start}
+.overview .thumb{background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  aspect-ratio:16/9;overflow:hidden;cursor:pointer;position:relative;color:var(--text-1);padding:16px;
+  font-size:11px;transition:transform .2s var(--ease)}
+.overview .thumb:hover{transform:scale(1.04)}
+.overview .thumb .n{position:absolute;top:8px;left:10px;font-weight:700;font-size:14px;color:var(--text-3)}
+.overview .thumb .t{position:absolute;bottom:10px;left:14px;right:14px;font-weight:600;color:var(--text-1)}
+.hidden{display:none!important}
+.tc{text-align:center}
+@media print{
+  .slide{position:relative;opacity:1!important;transform:none!important;page-break-after:always;height:100vh}
+  .deck-header,.deck-footer,.progress-bar,.notes-overlay,.overview{display:none!important}
+}
+
+/* ========== corporate-clean theme (inlined) ========== */
+:root{
+  --bg:#ffffff;--bg-soft:#f5f7fa;--surface:#ffffff;--surface-2:#f0f3f7;
+  --border:rgba(10,37,64,.12);--border-strong:rgba(10,37,64,.28);
+  --text-1:#0a2540;--text-2:#425466;--text-3:#8898aa;
+  --accent:#0a2540;--accent-2:#1d4ed8;--accent-3:#64748b;
+  --good:#0e9f6e;--warn:#d97706;--bad:#dc2626;
+  --grad:linear-gradient(135deg,#0a2540,#1d4ed8);
+  --grad-soft:linear-gradient(135deg,#f0f4fb,#e4ecf7);
+  --radius:6px;--radius-sm:4px;--radius-lg:10px;
+  --shadow:0 1px 3px rgba(10,37,64,.08),0 4px 12px rgba(10,37,64,.05);
+  --shadow-lg:0 4px 12px rgba(10,37,64,.1),0 16px 40px rgba(10,37,64,.08);
+  --font-sans:'Inter','Noto Sans SC',sans-serif;
+  --font-display:'Inter','Noto Sans SC',sans-serif;
+}
+.card{border:1px solid var(--border)}
+.divider-accent{background:var(--accent);height:3px;width:56px}
+.kicker{color:var(--accent-2)}
+h1.title,h2.title,.h1,.h2{font-weight:700;color:var(--accent)}
+
+/* ========== animations.css (inlined) ========== */
+:root{--anim-dur:.7s;--anim-ease:cubic-bezier(.4,0,.2,1)}
+@keyframes kf-fade-up{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+@keyframes kf-fade-down{from{opacity:0;transform:translateY(-32px)}to{opacity:1;transform:none}}
+@keyframes kf-fade-left{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:none}}
+@keyframes kf-fade-right{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
+.anim-fade-up{animation:kf-fade-up var(--anim-dur) var(--anim-ease) both}
+.anim-fade-down{animation:kf-fade-down var(--anim-dur) var(--anim-ease) both}
+.anim-fade-left{animation:kf-fade-left var(--anim-dur) var(--anim-ease) both}
+.anim-fade-right{animation:kf-fade-right var(--anim-dur) var(--anim-ease) both}
+
+@keyframes kf-rise{from{opacity:0;transform:translateY(60px) scale(.97);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes kf-drop{from{opacity:0;transform:translateY(-60px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes kf-zoom{0%{opacity:0;transform:scale(.6)}60%{transform:scale(1.04)}100%{opacity:1;transform:scale(1)}}
+@keyframes kf-blur{from{opacity:0;filter:blur(18px)}to{opacity:1;filter:none}}
+.anim-rise-in{animation:kf-rise .9s var(--anim-ease) both}
+.anim-drop-in{animation:kf-drop .8s var(--anim-ease) both}
+.anim-zoom-pop{animation:kf-zoom .7s cubic-bezier(.22,1.3,.36,1) both}
+.anim-blur-in{animation:kf-blur .8s var(--anim-ease) both}
+
+.anim-stagger-list>*{opacity:0;animation:kf-rise .65s var(--anim-ease) both}
+.anim-stagger-list>*:nth-child(1){animation-delay:.05s}
+.anim-stagger-list>*:nth-child(2){animation-delay:.15s}
+.anim-stagger-list>*:nth-child(3){animation-delay:.25s}
+.anim-stagger-list>*:nth-child(4){animation-delay:.35s}
+.anim-stagger-list>*:nth-child(5){animation-delay:.45s}
+.anim-stagger-list>*:nth-child(6){animation-delay:.55s}
+.anim-stagger-list>*:nth-child(7){animation-delay:.65s}
+.anim-stagger-list>*:nth-child(8){animation-delay:.75s}
+.anim-stagger-list>*:nth-child(n+9){animation-delay:.85s}
+.counter{font-variant-numeric:tabular-nums}
+
+@keyframes kf-confetti{0%{opacity:0;transform:scale(.2)}30%{opacity:1}100%{opacity:0;transform:scale(2.2)}}
+
+@media (prefers-reduced-motion:reduce){
+  [class*="anim-"]{animation:none!important;transition:none!important}
+}
+
+/* ========== Custom deck styles ========== */
+.gradient-text{background:linear-gradient(135deg,#0a2540,#1d4ed8,#c9952b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+.emotion-cycle{display:flex;align-items:center;gap:0;margin:32px auto;max-width:900px;justify-content:center;flex-wrap:wrap}
+.emotion-cycle .emo{display:flex;flex-direction:column;align-items:center;padding:10px 16px;font-size:15px;font-weight:600;color:var(--text-2)}
+.emotion-cycle .emo .icon{font-size:32px;margin-bottom:6px}
+.emotion-cycle .arrow{font-size:22px;color:var(--text-3);margin:0 2px}
+.emo-green .icon{color:var(--good)}.emo-yellow .icon{color:var(--warn)}.emo-red .icon{color:var(--bad)}
+
+.tool-card{padding:28px 32px}
+.tool-card h3{font-size:26px;margin-bottom:16px;color:var(--accent)}
+.tool-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:16px}
+.tool-row .item{padding:14px 18px;border-radius:var(--radius);background:var(--surface-2)}
+.tool-row .item h5{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-3);margin-bottom:4px}
+.tool-row .item p{font-size:15px;color:var(--text-1);margin:0;line-height:1.5}
+.tool-summary{margin-top:18px;padding:14px 20px;border-left:3px solid var(--accent-2);background:var(--surface-2);border-radius:0 var(--radius) var(--radius) 0;font-size:16px;color:var(--text-2);font-style:italic}
+
+.goal-table{width:100%;border-collapse:collapse;font-size:15px;margin-top:20px}
+.goal-table th{padding:14px 16px;text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--text-3);font-weight:600;border-bottom:2px solid var(--accent)}
+.goal-table td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--border);color:var(--text-2)}
+.goal-table tr:hover td{background:var(--surface-2)}
+.goal-table .label{font-weight:700;color:var(--accent);font-size:16px}
+.goal-table .emoji{font-size:20px}
+
+.case-card{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:20px}
+.case-before,.case-after{padding:24px;border-radius:var(--radius)}
+.case-before{border-top:3px solid var(--bad);background:var(--surface)}
+.case-after{border-top:3px solid var(--good);background:var(--surface)}
+.case-before h4,.case-after h4{font-size:18px;margin-bottom:12px}
+.case-before h4{color:var(--bad)}.case-after h4{color:var(--good)}
+.case-before ul,.case-after ul{padding-left:18px;font-size:14px;line-height:1.8;color:var(--text-2)}
+.case-insight{margin-top:18px;padding:16px 20px;border-left:3px solid var(--accent-2);background:var(--surface-2);border-radius:0 var(--radius) var(--radius) 0;font-size:17px;font-weight:600;color:var(--accent)}
+
+.soul-q{display:flex;flex-direction:column;gap:24px;margin-top:24px;max-width:800px}
+.soul-q .q{display:flex;align-items:flex-start;gap:16px;padding:20px 24px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow)}
+.soul-q .q-num{flex-shrink:0;width:44px;height:44px;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+.soul-q .q-text{font-size:20px;font-weight:600;color:var(--text-1);line-height:1.5}
+
+.vs-concept{display:grid;grid-template-columns:1fr 80px 1fr;gap:20px;align-items:center;margin-top:28px}
+.vs-concept .side{padding:28px;border-radius:var(--radius);text-align:center}
+.vs-concept .side h3{font-size:22px;margin-bottom:10px}
+.vs-concept .side p{font-size:15px;color:var(--text-2);line-height:1.6}
+.vs-concept .mid{font-size:48px;text-align:center;color:var(--accent-2);font-weight:800}
+.vs-concept .bad-side{border:2px solid var(--bad);background:rgba(220,38,38,.04)}
+.vs-concept .good-side{border:2px solid var(--good);background:rgba(14,159,110,.04)}
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- Slide 1: Cover -->
+  <section class="slide" data-title="封面">
+    <div class="deck-header"><span class="eyebrow">上勤理財顧問 ｜ 客戶專屬講座</span><span class="eyebrow">2026</span></div>
+    <div class="anim-stagger-list">
+      <p class="kicker" style="color:var(--accent-2)">Investment Strategy × Goal Management</p>
+      <h1 class="h1 anim-fade-up" data-anim="fade-up" style="font-size:68px;line-height:1.15">
+        從亂投資到有系統<br><span class="gradient-text">投資工具 × 目標管理實戰課</span>
+      </h1>
+      <p class="lede" style="margin-top:20px;font-size:20px">這堂課，讓你的每一分錢都有方向</p>
+      <div class="row wrap mt-l" style="gap:12px">
+        <span class="pill" style="background:var(--accent);color:#fff">90 分鐘實戰</span>
+        <span class="pill">工具全拆解</span>
+        <span class="pill">目標導向配置</span>
+      </div>
+    </div>
+    <div class="deck-footer"><span class="dim2">Roger ｜ 保險財商研究所</span><span class="slide-number" data-current="1" data-total="19"></span></div>
+    <div class="notes">開場：感謝上勤的邀請。今天不講複雜的金融理論，講一般人真正需要知道的事。</div>
+  </section>
+
+  <!-- Slide 2: 開場互動 -->
+  <section class="slide center tc" data-title="開場提問">
+    <div style="max-width:900px">
+      <p class="kicker anim-fade-down" data-anim="fade-down" style="color:var(--accent-2)">開場互動</p>
+      <h1 class="h1 anim-rise-in" data-anim="rise-in" style="font-size:52px;line-height:1.3;margin-bottom:24px">
+        在座有多少人，<br>投資超過 3 年，<br>但<span class="gradient-text">說不出自己的年化報酬率</span>？
+      </h1>
+      <div class="divider-accent" style="margin:24px auto"></div>
+      <p class="lede" style="font-size:24px">大部分人不是不投資，是<b>「亂投資」</b></p>
+    </div>
+    <div class="notes">請大家舉手。通常超過一半的人會舉手。這就是今天要解決的問題。</div>
+  </section>
+
+  <!-- Slide 3: 投資的本質 -->
+  <section class="slide" data-title="投資的本質">
+    <p class="kicker">觀念翻轉</p>
+    <h2 class="h2" style="font-size:38px">投資不是「選商品」<br>是<span style="color:var(--accent-2)">「解決人生問題」</span></h2>
+    <div class="vs-concept">
+      <div class="side bad-side anim-fade-left" data-anim="fade-left">
+        <h3 style="color:var(--bad)">商品思維</h3>
+        <p>「聽說這檔基金不錯」<br>「最近 AI 股很熱」<br>「定存利率太低了」</p>
+        <p style="margin-top:12px;font-weight:700;color:var(--bad)">從商品出發 → 買了一堆，但不知道為什麼買</p>
+      </div>
+      <div class="mid">→</div>
+      <div class="side good-side anim-fade-right" data-anim="fade-right">
+        <h3 style="color:var(--good)">目標思維</h3>
+        <p>「5 年後要買房」<br>「小孩 10 年後要念大學」<br>「60 歲要有穩定退休金」</p>
+        <p style="margin-top:12px;font-weight:700;color:var(--good)">從目標出發 → 每一分錢都有任務</p>
+      </div>
+    </div>
+    <div class="notes">關鍵轉場：讓大家理解「不是你買錯東西，是你根本沒想清楚要解決什麼問題」。</div>
+  </section>
+
+  <!-- Slide 4: 致命錯誤 ① -->
+  <section class="slide" data-title="錯誤①跟風">
+    <p class="kicker" style="color:var(--bad)">致命錯誤 ①</p>
+    <h2 class="h2" style="font-size:36px">朋友買什麼，我就買什麼</h2>
+    <div class="grid g2 mt-l" style="align-items:start">
+      <div class="card anim-fade-left" data-anim="fade-left" style="padding:28px">
+        <h4 style="font-size:20px;margin-bottom:16px">真實情境</h4>
+        <p style="font-size:18px;line-height:1.7;color:var(--text-2)">
+          同事說：「XX 股票超好的，我已經賺 30% 了！」<br><br>
+          你心動，跟著買了 50 萬……<br><br>
+          <span style="color:var(--bad);font-weight:600">但你連這家公司做什麼都不知道。</span>
+        </p>
+      </div>
+      <div class="card anim-fade-right" data-anim="fade-right" style="padding:28px;border-top:3px solid var(--warn)">
+        <h4 style="font-size:20px;margin-bottom:16px">為什麼會這樣？</h4>
+        <ul style="padding-left:18px;font-size:16px;line-height:2;color:var(--text-2)">
+          <li>別人的獲利 ≠ 你的進場時機</li>
+          <li>別人的風險承受度 ≠ 你的</li>
+          <li>別人的目標 ≠ 你的目標</li>
+          <li>最危險的一句話：<b>「大家都在買」</b></li>
+        </ul>
+      </div>
+    </div>
+    <div class="notes">講一個真實或改編的故事。重點是讓大家會心一笑。</div>
+  </section>
+
+  <!-- Slide 5: 致命錯誤 ② -->
+  <section class="slide" data-title="錯誤②情緒">
+    <p class="kicker" style="color:var(--bad)">致命錯誤 ②</p>
+    <h2 class="h2" style="font-size:36px">漲了捨不得賣，跌了恐慌砍</h2>
+    <p class="lede" style="margin-bottom:8px">散戶情緒週期：你是不是也經歷過？</p>
+    <div class="emotion-cycle anim-stagger-list" data-anim-target>
+      <div class="emo emo-green"><span class="icon">😊</span>樂觀</div>
+      <span class="arrow">→</span>
+      <div class="emo emo-green"><span class="icon">🤩</span>興奮</div>
+      <span class="arrow">→</span>
+      <div class="emo emo-yellow"><span class="icon">🤑</span>貪婪</div>
+      <span class="arrow">→</span>
+      <div class="emo emo-yellow"><span class="icon">😰</span>焦慮</div>
+      <span class="arrow">→</span>
+      <div class="emo emo-red"><span class="icon">😱</span>恐懼</div>
+      <span class="arrow">→</span>
+      <div class="emo emo-red"><span class="icon">😩</span>絕望</div>
+      <span class="arrow">→</span>
+      <div class="emo emo-red"><span class="icon">🙄</span>放棄</div>
+      <span class="arrow">→</span>
+      <div class="emo emo-green"><span class="icon">🤔</span>觀望</div>
+      <span class="arrow">→</span>
+      <div class="emo emo-green"><span class="icon">😊</span>樂觀</div>
+    </div>
+    <div class="card" style="max-width:700px;margin:20px auto 0;padding:20px 28px;text-align:center;border-top:3px solid var(--accent-2)">
+      <p style="font-size:20px;font-weight:700;color:var(--accent)">情緒是投資最大的敵人</p>
+      <p style="font-size:15px;color:var(--text-2);margin-top:6px">多數人在「貪婪」時追高買入，在「恐懼」時殺低賣出——完美做反。</p>
+    </div>
+    <div class="notes">可以問：「有沒有人在股市大跌時砍掉，結果半年後漲回來的？」</div>
+  </section>
+
+  <!-- Slide 6: 致命錯誤 ③ -->
+  <section class="slide" data-title="錯誤③無目標">
+    <p class="kicker" style="color:var(--bad)">致命錯誤 ③</p>
+    <h2 class="h2" style="font-size:36px">賺了也不知道要幹嘛</h2>
+    <div class="card mt-l" style="padding:28px;text-align:center;max-width:800px;margin-left:auto;margin-right:auto">
+      <p style="font-size:42px;margin-bottom:12px">🧭</p>
+      <p style="font-size:22px;font-weight:700;color:var(--accent);line-height:1.6">
+        沒有目標的投資，就像沒有目的地的導航
+      </p>
+      <p style="font-size:16px;color:var(--text-2);margin-top:10px">
+        你很努力在開車（投資），但你不知道要去哪裡。開再快、換再好的車，都到不了。
+      </p>
+    </div>
+    <div class="card mt-m" style="padding:20px 28px;border-top:3px solid var(--accent)">
+      <h4 style="font-size:18px;margin-bottom:12px;color:var(--accent)">三個錯誤的共同根源</h4>
+      <div class="grid g3" style="gap:16px">
+        <div style="padding:10px 14px;background:var(--surface-2);border-radius:var(--radius);text-align:center">
+          <p style="font-size:14px;color:var(--text-3)">跟風投資</p>
+          <p style="font-size:13px;color:var(--text-2)">沒有自己的判斷</p>
+        </div>
+        <div style="padding:10px 14px;background:var(--surface-2);border-radius:var(--radius);text-align:center">
+          <p style="font-size:14px;color:var(--text-3)">情緒進出場</p>
+          <p style="font-size:13px;color:var(--text-2)">沒有紀律</p>
+        </div>
+        <div style="padding:10px 14px;background:var(--surface-2);border-radius:var(--radius);text-align:center">
+          <p style="font-size:14px;color:var(--text-3)">賺了不知幹嘛</p>
+          <p style="font-size:13px;color:var(--text-2)">沒有目標</p>
+        </div>
+      </div>
+      <p style="text-align:center;margin-top:14px;font-size:22px;font-weight:800;color:var(--accent-2)">→ 沒有系統 ←</p>
+    </div>
+    <div class="notes">小結：答案不是「學會選股」，而是「建立系統」。</div>
+  </section>
+
+  <!-- Slide 7: 過場頁 -->
+  <section class="slide center tc" data-title="工具總覽">
+    <div style="max-width:780px;margin:0 auto">
+      <p class="kicker anim-fade-down" data-anim="fade-down">Part 2 ｜ 投資工具全景拆解</p>
+      <h1 class="h1 anim-rise-in" data-anim="rise-in" style="font-size:52px;line-height:1.3">
+        不是選<span class="gradient-text">最好的</span>工具<br>而是選<span class="gradient-text">最適合你目標</span>的組合
+      </h1>
+      <div class="divider-accent" style="margin:24px auto"></div>
+      <p class="lede">接下來，我們把 5 大投資工具攤開來看</p>
+    </div>
+    <div class="notes">過場。</div>
+  </section>
+
+  <!-- Slide 8: 股票 -->
+  <section class="slide" data-title="股票">
+    <p class="kicker">工具拆解 ①</p>
+    <h2 class="h2" style="font-size:34px">股票 <span class="dim2" style="font-size:20px">成長型 vs 配息型</span></h2>
+    <div class="card tool-card mt-l anim-fade-up" data-anim="fade-up">
+      <div class="tool-row">
+        <div class="item"><h5>賺什麼</h5><p><b>資本利得</b>（價差）<br><b>股息</b>（配息型）</p></div>
+        <div class="item"><h5>風險在哪</h5><p>波動大、選股難<br>個股可能腰斬甚至下市</p></div>
+        <div class="item"><h5>適合什麼人</h5><p>能承受大波動<br>願意花時間研究</p></div>
+      </div>
+      <div class="tool-summary">「想靠自己賺超額報酬，但也要扛得住。」</div>
+    </div>
+    <div class="notes">舉台股例子：台積電 vs 中華電信。</div>
+  </section>
+
+  <!-- Slide 9: ETF -->
+  <section class="slide" data-title="ETF">
+    <p class="kicker">工具拆解 ②</p>
+    <h2 class="h2" style="font-size:34px">ETF <span class="dim2" style="font-size:20px">指數型 vs 產業型</span></h2>
+    <div class="card tool-card mt-l anim-fade-up" data-anim="fade-up">
+      <div class="tool-row">
+        <div class="item"><h5>賺什麼</h5><p><b>跟著市場走</b><br>買一籃子股票的平均報酬</p></div>
+        <div class="item"><h5>風險在哪</h5><p>系統性風險<br>大盤跌你也跌</p></div>
+        <div class="item"><h5>適合什麼人</h5><p>想參與市場成長<br>但不想花時間選股</p></div>
+      </div>
+      <div class="tool-summary">「不求打敗市場，只求跟上市場。」</div>
+    </div>
+    <div class="notes">台灣最常見：0050、0056、00878。</div>
+  </section>
+
+  <!-- Slide 10: 基金 -->
+  <section class="slide" data-title="基金">
+    <p class="kicker">工具拆解 ③</p>
+    <h2 class="h2" style="font-size:34px">基金 <span class="dim2" style="font-size:20px">主動型 vs 被動型</span></h2>
+    <div class="card tool-card mt-l anim-fade-up" data-anim="fade-up">
+      <div class="tool-row">
+        <div class="item"><h5>賺什麼</h5><p><b>靠基金經理人</b><br>幫你選股操盤</p></div>
+        <div class="item"><h5>風險在哪</h5><p>管理費高（1-2%/年）<br>績效不一定贏大盤</p></div>
+        <div class="item"><h5>適合什麼人</h5><p>完全不想自己管<br>願意付費委託專業</p></div>
+      </div>
+      <div class="tool-summary">「花錢請人幫你操盤，但結果不保證。」</div>
+    </div>
+    <div class="notes">全球 80% 以上主動型基金長期績效跑輸大盤。</div>
+  </section>
+
+  <!-- Slide 11: 債券 -->
+  <section class="slide" data-title="債券">
+    <p class="kicker">工具拆解 ④</p>
+    <h2 class="h2" style="font-size:34px">債券 / 債券 ETF <span class="dim2" style="font-size:20px">穩定現金流</span></h2>
+    <div class="card tool-card mt-l anim-fade-up" data-anim="fade-up">
+      <div class="tool-row">
+        <div class="item"><h5>賺什麼</h5><p><b>固定利息收入</b><br>像借錢給政府/企業收利息</p></div>
+        <div class="item"><h5>風險在哪</h5><p>利率風險（升息→債券跌）<br>信用風險（對方倒債）</p></div>
+        <div class="item"><h5>適合什麼人</h5><p>需要穩定現金流<br>保守型投資人</p></div>
+      </div>
+      <div class="tool-summary">「求穩不求多，重點是睡得著。」</div>
+    </div>
+    <div class="notes">可帶到美國公債 vs 公司債的差異。</div>
+  </section>
+
+  <!-- Slide 12: 保險 -->
+  <section class="slide" data-title="保險">
+    <p class="kicker">工具拆解 ⑤</p>
+    <h2 class="h2" style="font-size:34px">保險 <span class="dim2" style="font-size:20px">風險轉嫁 vs 資產配置角色</span></h2>
+    <div class="card tool-card mt-l anim-fade-up" data-anim="fade-up">
+      <div class="tool-row">
+        <div class="item"><h5>賺什麼</h5><p><b>不是賺報酬</b><br>是轉嫁風險 + 買確定性</p></div>
+        <div class="item"><h5>風險在哪</h5><p>流動性低<br>前期報酬低</p></div>
+        <div class="item"><h5>適合什麼人</h5><p>要確定性的人<br>退休現金流、資產傳承</p></div>
+      </div>
+      <div class="tool-summary">「保險不是投資工具，是你的安全網。」</div>
+    </div>
+    <div class="notes">保險在資產配置中的角色是「確保最低底線」。</div>
+  </section>
+
+  <!-- Slide 13: 過場頁 -->
+  <section class="slide center tc" data-title="目標配置">
+    <div style="max-width:780px;margin:0 auto">
+      <p class="kicker anim-fade-down" data-anim="fade-down">Part 3 ｜ 目標導向的資產配置</p>
+      <h1 class="h1 anim-rise-in" data-anim="rise-in" style="font-size:48px;line-height:1.3">
+        先有目標，才有配置<br><span class="gradient-text">沒有目標，報酬再高也沒感覺</span>
+      </h1>
+      <div class="divider-accent" style="margin:24px auto"></div>
+      <p class="lede">把你的錢，分進對的桶子</p>
+    </div>
+    <div class="notes">核心概念：一個目標配一個桶子。</div>
+  </section>
+
+  <!-- Slide 14: 三大目標 -->
+  <section class="slide" data-title="三大目標">
+    <p class="kicker">目標配置框架</p>
+    <h2 class="h2" style="font-size:32px">人生三大財務目標 × 配置邏輯</h2>
+    <div class="card mt-l" style="padding:8px 16px">
+      <table class="goal-table">
+        <thead><tr><th>目標</th><th>時間</th><th>舉例</th><th>適合工具</th><th>配置邏輯</th></tr></thead>
+        <tbody>
+          <tr><td class="label"><span class="emoji">🟢</span> 短期</td><td>1 — 3 年</td><td>緊急預備金<br>旅遊 / 買車</td><td>定存、貨幣基金<br>短天期債券</td><td><b>安全第一</b><br>不能虧</td></tr>
+          <tr><td class="label"><span class="emoji">🟡</span> 中期</td><td>3 — 10 年</td><td>買房頭期款<br>小孩教育金</td><td>平衡型 ETF<br>股債混合</td><td><b>穩中求進</b><br>可接受小波動</td></tr>
+          <tr><td class="label"><span class="emoji">🔴</span> 長期</td><td>10 年以上</td><td>退休金</td><td>股票型 ETF<br>指數投資</td><td><b>時間換空間</b><br>承受波動換報酬</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="text-align:center;margin-top:18px;font-size:17px;color:var(--text-2)">
+      <b>核心原則：</b>離目標越近 → 越保守；離目標越遠 → 越積極
+    </p>
+    <div class="notes">這張表是整場演講的核心。慢慢講。</div>
+  </section>
+
+  <!-- Slide 15: 案例① -->
+  <section class="slide" data-title="案例①亂買→系統">
+    <p class="kicker" style="color:var(--accent-2)">真實案例 ① ｜ 從亂買到有系統</p>
+    <h2 class="h2" style="font-size:30px">小陳，38 歲工程師 <span class="dim2" style="font-size:16px">（化名，佔位案例）</span></h2>
+    <div class="case-card">
+      <div class="case-before card anim-fade-left" data-anim="fade-left">
+        <h4>Before ❌</h4>
+        <ul>
+          <li>手上 6 檔股票、3 檔基金、2 張儲蓄險</li>
+          <li>自己都搞不清楚每個買來幹嘛</li>
+          <li>看到跌就想砍，看到漲就想加碼</li>
+          <li>年底一算，忙了一年報酬率只有 2%</li>
+        </ul>
+      </div>
+      <div class="case-after card anim-fade-right" data-anim="fade-right">
+        <h4>After ✅</h4>
+        <ul>
+          <li>經過目標拆解，整合成 3 個桶子</li>
+          <li>短期桶：緊急預備金（定存）</li>
+          <li>中期桶：小孩教育金（平衡型 ETF）</li>
+          <li>長期桶：退休金（股票型 ETF 定期定額）</li>
+          <li>每月自動扣款，心裡踏實</li>
+        </ul>
+      </div>
+    </div>
+    <div class="case-insight">不是東西買錯，是「沒有地圖」。有了地圖，同樣的錢、同樣的工具，結果完全不同。</div>
+    <div class="notes">Roger 請替換成真實客戶故事。</div>
+  </section>
+
+  <!-- Slide 16: 案例② -->
+  <section class="slide" data-title="案例②目標達成">
+    <p class="kicker" style="color:var(--accent-2)">真實案例 ② ｜ 目標達成型</p>
+    <h2 class="h2" style="font-size:30px">小林夫妻，32 歲 <span class="dim2" style="font-size:16px">（化名，佔位案例）</span></h2>
+    <div class="card mt-l" style="padding:28px">
+      <div class="grid g3" style="gap:20px;text-align:center">
+        <div style="padding:20px;background:var(--surface-2);border-radius:var(--radius)">
+          <p style="font-size:14px;color:var(--text-3);margin-bottom:4px">目標</p>
+          <p style="font-size:28px;font-weight:800;color:var(--accent)">5 年存到<br>買房頭期 200 萬</p>
+        </div>
+        <div style="padding:20px;background:var(--surface-2);border-radius:var(--radius)">
+          <p style="font-size:14px;color:var(--text-3);margin-bottom:4px">做法</p>
+          <p style="font-size:18px;font-weight:600;color:var(--text-1);line-height:1.6">每月存 3 萬<br>短期桶 40%<br>中期桶 60%</p>
+        </div>
+        <div style="padding:20px;background:var(--surface-2);border-radius:var(--radius)">
+          <p style="font-size:14px;color:var(--text-3);margin-bottom:4px">結果</p>
+          <p style="font-size:28px;font-weight:800;color:var(--good)">4 年半達成</p>
+          <p style="font-size:14px;color:var(--text-2);margin-top:4px">過程中市場波動<br>也沒恐慌</p>
+        </div>
+      </div>
+    </div>
+    <div class="case-insight">有目標的人，不會被市場嚇跑。因為他知道自己在幹嘛。</div>
+    <div class="notes">Roger 請替換成真實客戶故事。</div>
+  </section>
+
+  <!-- Slide 17: 案例③ -->
+  <section class="slide" data-title="案例③大跌存活">
+    <p class="kicker" style="color:var(--accent-2)">真實案例 ③ ｜ 市場大跌存活型</p>
+    <h2 class="h2" style="font-size:30px">王大哥，50 歲 <span class="dim2" style="font-size:16px">（化名，佔位案例）</span></h2>
+    <div class="card mt-l" style="padding:28px">
+      <h4 style="margin-bottom:16px;font-size:20px">2022 年升息風暴</h4>
+      <div class="grid g2" style="gap:20px">
+        <div>
+          <p style="font-size:15px;color:var(--text-2);line-height:1.8">
+            <b>他的配置：</b><br>
+            股票 50% ｜ 債券 30% ｜ 保險 20%<br><br>
+            <b>結果：</b><br>
+            整體資產只跌 <span style="font-size:28px;font-weight:800;color:var(--warn)">8%</span><br>
+            別人恐慌砍倉時，他反而加碼<br>
+            隔年回來 <span style="font-size:28px;font-weight:800;color:var(--good)">+15%</span>
+          </p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="padding:16px;background:rgba(220,38,38,.06);border-radius:var(--radius);border-left:3px solid var(--bad)">
+            <p style="font-size:14px;color:var(--bad);font-weight:600">沒有配置的人</p>
+            <p style="font-size:13px;color:var(--text-2)">全壓股票 → 跌 25%<br>恐慌砍倉 → 錯過反彈</p>
+          </div>
+          <div style="padding:16px;background:rgba(14,159,110,.06);border-radius:var(--radius);border-left:3px solid var(--good)">
+            <p style="font-size:14px;color:var(--good);font-weight:600">有配置的人</p>
+            <p style="font-size:13px;color:var(--text-2)">股債保險分散 → 只跌 8%<br>心態穩定 → 逆勢加碼</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="case-insight">配置不是讓你不跌，是讓你跌得起、撐得住。</div>
+    <div class="notes">Roger 請替換成真實客戶故事。</div>
+  </section>
+
+  <!-- Slide 18: 三個靈魂拷問 -->
+  <section class="slide center" data-title="靈魂拷問">
+    <div style="max-width:800px;margin:0 auto">
+      <p class="kicker" style="color:var(--accent-2)">在你離開之前</p>
+      <h2 class="h2" style="font-size:36px;margin-bottom:8px">問自己三個問題</h2>
+      <div class="soul-q anim-stagger-list" data-anim-target>
+        <div class="q">
+          <div class="q-num">1</div>
+          <div class="q-text">你現在的投資，對得上你的人生目標嗎？</div>
+        </div>
+        <div class="q">
+          <div class="q-num">2</div>
+          <div class="q-text">你知道自己距離退休目標還差多少嗎？</div>
+        </div>
+        <div class="q">
+          <div class="q-num">3</div>
+          <div class="q-text">如果市場大跌 30%，你有沒有一個人可以打電話問？</div>
+        </div>
+      </div>
+      <div class="divider-accent" style="margin:32px auto"></div>
+      <p style="font-size:22px;font-weight:700;color:var(--accent);text-align:center">
+        這就是財務顧問存在的意義
+      </p>
+    </div>
+    <div class="notes">停頓讓大家想。第三題是關鍵。</div>
+  </section>
+
+  <!-- Slide 19: 感謝頁 -->
+  <section class="slide center tc" data-title="感謝">
+    <div>
+      <h1 class="h1 anim-fade-up" data-anim="fade-up" style="font-size:72px;line-height:1;margin-bottom:24px"><span class="gradient-text">Thank You</span></h1>
+      <p class="lede" style="font-size:22px;margin-bottom:32px">感謝上勤理財顧問的邀請</p>
+      <div class="divider-accent" style="margin:0 auto 28px"></div>
+      <div style="font-size:18px;color:var(--text-2);line-height:2">
+        <p><b>Roger</b> ｜ 保險財商研究所</p>
+        <p style="color:var(--text-3);font-size:15px;margin-top:8px">[ QR Code 或聯繫方式佔位區 ]</p>
+      </div>
+    </div>
+    <div class="notes">感謝大家。接下來 Q&A。</div>
+  </section>
+
+</div>
+
+<!-- ========== runtime.js (inlined) ========== -->
+<script>
+(function(){
+  'use strict';
+  var ANIMS=['fade-up','fade-down','fade-left','fade-right','rise-in','drop-in','zoom-pop','blur-in'];
+  function ready(fn){if(document.readyState!='loading')fn();else document.addEventListener('DOMContentLoaded',fn)}
+  ready(function(){
+    var deck=document.querySelector('.deck');if(!deck)return;
+    var slides=Array.from(deck.querySelectorAll('.slide'));if(!slides.length)return;
+    var idx=0,total=slides.length;
+    var bar=document.querySelector('.progress-bar');
+    if(!bar){bar=document.createElement('div');bar.className='progress-bar';bar.innerHTML='<span></span>';document.body.appendChild(bar)}
+    var barFill=bar.querySelector('span');
+    var notes=document.querySelector('.notes-overlay');
+    if(!notes){notes=document.createElement('div');notes.className='notes-overlay';document.body.appendChild(notes)}
+    var overview=document.querySelector('.overview');
+    if(!overview){
+      overview=document.createElement('div');overview.className='overview';
+      slides.forEach(function(s,i){
+        var t=document.createElement('div');t.className='thumb';
+        var title=s.getAttribute('data-title')||(s.querySelector('h1,h2,h3')||{}).textContent||('Slide '+(i+1));
+        t.innerHTML='<div class="n">'+(i+1)+'</div><div class="t">'+title.trim().slice(0,80)+'</div>';
+        t.addEventListener('click',function(){go(i);toggleOverview(false)});
+        overview.appendChild(t);
+      });
+      document.body.appendChild(overview);
+    }
+    function go(n){
+      n=Math.max(0,Math.min(total-1,n));
+      slides.forEach(function(s,i){s.classList.toggle('is-active',i===n);s.classList.toggle('is-prev',i<n)});
+      idx=n;barFill.style.width=((n+1)/total*100)+'%';
+      var numEl=document.querySelector('.slide-number');
+      if(numEl){numEl.setAttribute('data-current',n+1);numEl.setAttribute('data-total',total)}
+      var note=slides[n].querySelector('.notes');
+      notes.innerHTML=note?note.innerHTML:'';
+      if(location.hash!=='#/'+(n+1))history.replaceState(null,'','#/'+(n+1));
+      slides[n].querySelectorAll('[data-anim]').forEach(function(el){
+        var a=el.getAttribute('data-anim');el.classList.remove('anim-'+a);void el.offsetWidth;el.classList.add('anim-'+a);
+      });
+    }
+    function toggleNotes(force){notes.classList.toggle('open',force!==undefined?force:!notes.classList.contains('open'))}
+    function toggleOverview(force){overview.classList.toggle('open',force!==undefined?force:!overview.classList.contains('open'))}
+    function fullscreen(){var el=document.documentElement;if(!document.fullscreenElement)el.requestFullscreen&&el.requestFullscreen();else document.exitFullscreen&&document.exitFullscreen()}
+    document.addEventListener('keydown',function(e){
+      if(e.metaKey||e.ctrlKey||e.altKey)return;
+      switch(e.key){
+        case'ArrowRight':case' ':case'PageDown':case'Enter':go(idx+1);e.preventDefault();break;
+        case'ArrowLeft':case'PageUp':case'Backspace':go(idx-1);e.preventDefault();break;
+        case'Home':go(0);break;case'End':go(total-1);break;
+        case'f':case'F':fullscreen();break;
+        case's':case'S':toggleNotes();break;
+        case'o':case'O':toggleOverview();break;
+        case'Escape':toggleOverview(false);toggleNotes(false);break;
+      }
+    });
+    function fromHash(){var m=/^#\/(\d+)/.exec(location.hash||'');if(m)go(Math.max(0,parseInt(m[1],10)-1))}
+    window.addEventListener('hashchange',fromHash);fromHash();go(idx);
+  });
+})();
+</script>
+</body></html>
